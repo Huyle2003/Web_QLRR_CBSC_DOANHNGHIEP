@@ -1,0 +1,42 @@
+<!-- danh sách nhiệm vụ được giao của người xử lý -->
+<div class="card">
+  <div class="card-header"><i class="fa-solid fa-list-check me-2"></i>Nhiệm vụ của tôi</div>
+  <div class="card-body table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Tiêu đề</th>
+          <th>Trạng thái</th>
+          <th>Hạn xử lý</th>
+          <th class="text-end">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of myAssignments">
+          <td>{{ a.incident.code }}</td>
+          <td>{{ a.incident.title }}</td>
+          <td><app-status-badge [value]="a.incident.status" /></td>
+          <td>{{ a.dueAt || '-' }}</td>
+          <td class="text-end">
+            <button
+              class="btn btn-sm btn-success me-1"
+              (click)="ack(a.incident.id)"
+              [disabled]="a.incident.status !== 'AWAITING_ACCEPTANCE' || processingIds.has(a.incident.id)">
+              <i *ngIf="processingIds.has(a.incident.id)" class="fa fa-spinner fa-spin me-1"></i>
+              Nhận việc
+            </button>
+
+            <a [routerLink]="['/task-incident', a.incident.id]" class="btn btn-sm btn-outline-dark">
+              Chi tiết
+            </a>
+          </td>
+        </tr>
+
+        <tr *ngIf="myAssignments.length === 0">
+          <td colspan="5" class="text-center">Không có nhiệm vụ nào</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

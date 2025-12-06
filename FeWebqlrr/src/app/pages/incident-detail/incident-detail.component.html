@@ -1,0 +1,138 @@
+<!-- phân công xử lý của bộ phận xử lý -->
+<div *ngIf="loading" class="alert alert-info">Đang tải dữ liệu...</div>
+<div *ngIf="!loading && errorMsg" class="alert alert-warning">{{ errorMsg }}</div>
+<div *ngIf="!loading && !it" class="alert alert-warning">Không tìm thấy sự cố.</div>
+
+<div *ngIf="it as it" class="row g-3">
+  <div class="col-lg-8">
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <div><i class="fa-solid fa-hashtag me-2"></i>{{ it.incidentCode }} • {{ it.title }}</div>
+        <div>
+          <span class="badge bg-secondary me-1">{{ catName(it.categoryId) }}</span>
+          <span class="badge bg-info me-1">{{ locName(it.locationId) }}</span>
+          <app-status-badge [value]="it.status"></app-status-badge>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="mb-2"><b>Mức độ:</b> <app-severity-badge [value]="it.severity"></app-severity-badge></div>
+        <p class="text-muted">{{ it.description || '(Không có mô tả)' }}</p>
+        <div class="d-flex gap-2 flex-wrap" *ngIf="it.media?.length">
+          <span *ngFor="let m of it.media" class="badge bg-light text-dark">{{ m.name }}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="mb-2"><b>Hình ảnh liên quan:</b></div>
+        <p class="text-muted" *ngIf="!it.media?.length">(Không có hình ảnh)</p>
+        <div class="d-flex gap-2 flex-wrap" *ngIf="it.media?.length">
+          <img *ngFor="let m of it.media"
+              [src]="'http://localhost:8080' + m.file_url"
+              alt="Hình ảnh"
+              width="100"
+              height="100"
+              class="rounded border"
+              style="cursor: zoom-in"
+              (click)="openPreview(m.file_url)">
+        </div>
+
+        <!-- Modal xem ảnh phóng to -->
+        <div *ngIf="selectedImage" class="preview-modal" (click)="closePreview()">
+          <img [src]="selectedImage" alt="Preview" class="preview-img">
+        </div>
+
+</div>
+
+    </div>
+
+    <div class="card" *ngIf="logs.length">
+  <div class="card-header"><i class="fa-solid fa-bars-progress me-2"></i>Lịch sử xử lý</div>
+  <div class="card-body">
+    <div *ngFor="let l of logs" class="mb-2">
+      <div>{{ l.message }}</div>
+      <div *ngIf="l.note" class="text-info">Ghi chú: {{ l.note }}</div>
+      <div class="small text-muted">{{ l.createdAt | date:'yyyy-MM-dd HH:mm' }} • {{ l.type }}</div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-user-gear me-2"></i>Phân công</div>
+      <div class="card-body">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Người xử lý</label>
+           <select class="form-control form-control-sm"
+        multiple
+        [(ngModel)]="form[it!.id].assigneeIds"
+        name="assignees{{it!.id}}">
+  <option *ngFor="let u of operators" [ngValue]="u.id">
+    {{ u.fullName || u.email || ('User #' + u.id) }}
+  </option>
+</select>
+
+<small class="text-muted">
+ 
+</small>
+
+          </div>
+
+        <div class="mb-2">
+          <label class="form-label">Hạn xử lý (SLA)</label>
+          <input type="datetime-local"
+            class="form-control"
+            [(ngModel)]="form[it!.id].dueAt"
+            name="dueAt{{it!.id}}"
+            [min]="minDateTime"
+            (change)="validateDueAt(it!.id)">
+
+        </div>
+
+          <div class="mb-2">
+            <label class="form-label">Ghi chú</label>
+            <textarea class="form-control"
+                      rows="2"
+                      [(ngModel)]="form[it!.id].note"
+                      name="note{{it!.id}}"></textarea>
+          </div>
+
+<div class="d-grid">
+  <button class="btn btn-primary" (click)="assign(it!.id)">Giao việc</button>
+</div>
+
+    </div>
+
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-comments me-2"></i>Ghi chú bổ sung</div>
+      <div class="card-body">
+        <textarea class="form-control mb-2" rows="2" placeholder="Thêm ghi chú..." [(ngModel)]="cmtText"></textarea>
+        <div class="d-flex gap-2">
+          <input type="file" class="form-control" (change)="onCmtFile($event.target.files)">
+          <button class="btn btn-outline-primary" (click)="commentAdd()">
+            <i class="fa fa-plus me-1"></i> Thêm
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .preview-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+  }
+  .preview-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+  }
+  </style>

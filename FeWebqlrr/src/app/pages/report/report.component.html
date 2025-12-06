@@ -1,0 +1,79 @@
+<!-- form báo cáo sự cố -->
+<!-- src/app/pages/report/report.component.html -->
+<div class="card">
+  <div class="card-header">
+    <i class="fa fa-bullhorn mr-2"></i>Báo cáo sự cố
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="p-3 border rounded">
+          <div class="form-group">
+            <label class="form-label">Tiêu đề *</label>
+            <input class="form-control" [(ngModel)]="model.title" maxlength="200">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mô tả</label>
+            <textarea class="form-control" rows="4" [(ngModel)]="model.description"></textarea>
+          </div>
+
+          <div class="form-row">
+          <div class="form-group col-md-4">
+          <label class="form-label">Mức độ *</label>
+          <div class="input-group">
+            <select class="form-control" [(ngModel)]="model.severity">
+              <option value="LOW">LOW</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="HIGH">HIGH</option>
+            </select>
+            <button class="btn btn-outline-info" type="button" (click)="suggestSeverity()">
+              <i class="fa fa-robot"></i>
+            </button>
+          </div>
+        </div>
+
+            <div class="form-group col-md-4">
+              <label class="form-label">Loại rủi ro *</label>
+              <select class="form-control" [(ngModel)]="model.categoryId">
+                <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+              </select>
+            </div>
+            <div class="form-group col-md-4">
+              <label class="form-label">Địa điểm *</label>
+              <select class="form-control" [(ngModel)]="model.locationId">
+                <option *ngFor="let l of locations" [value]="l.id">{{ l.name }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group mt-2">
+            <label class="form-label">Ảnh/Video minh họa</label>
+            <input class="form-control" type="file" multiple (change)="onFiles($event.target.files)">
+            <div class="d-flex flex-wrap mt-2 small text-muted">
+              <span *ngFor="let f of mediaFiles" class="badge badge-light text-dark mr-2 mb-2">
+                {{ f.name }}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-3 d-flex">
+            <button class="btn btn-primary mr-2" (click)="submit()">
+              <i class="fa fa-paper-plane mr-1"></i> Gửi báo cáo
+            </button>
+            <button class="btn btn-outline-secondary" (click)="reset()">Làm mới</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-header"><i class="fa fa-clipboard-list mr-2"></i>Gợi ý</div>
+          <div class="card-body text-muted">
+            Điền các trường bắt buộc (*). Sau khi gửi, dữ liệu sẽ lưu vào cơ sở dữ liệu thật.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

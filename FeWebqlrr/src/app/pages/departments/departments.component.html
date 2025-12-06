@@ -1,0 +1,70 @@
+<!-- danh sách sự cố của manage -->
+<div class="card">
+  <div class="card-header">
+    <i class="fa fa-people-carry mr-2"></i>Phân công bộ phận xử lý
+  </div>
+
+  <div class="card-body table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+      <tr>
+        <th style="min-width:110px">Mã</th>
+        <th style="min-width:220px">Tiêu đề</th>
+        <th>Mức độ</th>
+        <th>Trạng thái</th>
+        <th>Phân công</th>
+        <th class="text-right" style="min-width:140px">Thao tác</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let inc of incidents">
+        <td>{{ inc.incidentCode }}</td>
+        <td class="text-wrap">{{ inc.title }}</td>
+        <td><app-severity-badge [value]="inc.severity"></app-severity-badge></td>
+        <td><app-status-badge [value]="inc.status"></app-status-badge></td>
+        <td>
+          <ng-container *ngIf="inc.assignedDepartments?.length; else noDept">
+            <span *ngFor="let d of inc.assignedDepartments; trackBy: trackByDept"
+                  class="badge bg-info text-dark me-1 mb-1">
+              {{ d.name }}
+            </span>
+
+          </ng-container>
+          <ng-template #noDept>Chưa phân công</ng-template>
+        </td>
+
+
+
+
+        <td class="text-center">
+          <a [routerLink]="['/departmen-incident', inc.id]" class="btn btn-sm btn-outline-dark">
+            <i class="fa fa-eye mr-1"></i> Chi tiết
+          </a>
+          <button
+            *ngIf="canReject(inc)"
+            class="btn btn-sm btn-outline-danger me-2"
+            [disabled]="rejectingIds.has(inc.id)"
+            (click)="rejectIncident(inc)"
+            title="Từ chối sự cố do thông tin sai/thiếu">
+            <i class="fa fa-ban me-1" [class.fa-spin]="rejectingIds.has(inc.id)"></i>
+            Từ chối
+          </button>
+        </td>
+      </tr>
+
+      <tr *ngIf="!loading && incidents.length===0">
+        <td colspan="8" class="text-center text-muted py-4">
+          Chưa có sự cố nào cần phân công.
+        </td>
+      </tr>
+
+      <tr *ngIf="loading">
+        <td colspan="8" class="text-center py-4">
+          <span class="text-muted">Đang tải dữ liệu...</span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

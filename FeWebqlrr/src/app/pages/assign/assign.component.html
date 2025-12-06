@@ -1,0 +1,69 @@
+<!-- danh sách sự cố của bộ phận xử lý -->
+<div class="card">
+  <div class="card-header">
+    <i class="fa fa-people-carry mr-2"></i>Phân công người xử lý
+  </div>
+
+  <div class="card-body table-responsive">
+
+    <!-- ✅ BANNER CẢNH BÁO -->
+    <div *ngIf="overdueIds.size > 0" class="alert alert-warning d-flex align-items-center mb-3" role="alert">
+      <i class="fa-solid fa-triangle-exclamation me-2"></i>
+      <div>
+        <strong>{{ overdueIds.size }}</strong> sự cố <b>chưa được người xử lý tiếp nhận</b> quá {{ alertMinutes }} phút.
+        <span class="ms-1 text-muted">(tự động cập nhật)</span>
+      </div>
+    </div>
+
+    <table class="table table-striped align-middle">
+      <thead>
+      <tr>
+        <th style="min-width:110px">Mã</th>
+        <th style="min-width:220px">Tiêu đề</th>
+        <th>Mức độ</th>
+        <th>Trạng thái</th>
+        <th class="text-end" style="min-width:220px">Thao tác</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let inc of displayIncidents"
+          [class.table-danger]="isOverdue(inc)"
+          [class.table-success]="flashing.has(inc.id)">
+        <td>{{ inc.incidentCode }}</td>
+        <td class="text-wrap">{{ inc.title }}</td>
+        <td><app-severity-badge [value]="inc.severity"></app-severity-badge></td>
+        <td><app-status-badge [value]="inc.status"></app-status-badge></td>
+        <td class="text-end">
+          <a [routerLink]="['/incident', inc.id]" class="btn btn-sm btn-outline-dark me-2">
+            <i class="fa fa-eye me-1"></i> Chi tiết
+          </a>
+
+          <!-- Đóng sự cố (SweetAlert2) -->
+          <button
+            *ngIf="inc.status === 'RESOLVED'"
+            class="btn btn-sm btn-success"
+            [disabled]="closingIds.has(inc.id)"
+            (click)="closeIncident(inc)"
+            title="Đổi trạng thái sang CLOSED">
+            <i class="fa fa-check-circle me-1" [class.fa-spin]="closingIds.has(inc.id)"></i>
+            Đóng sự cố
+          </button>
+        </td>
+      </tr>
+
+      <tr *ngIf="!loading && displayIncidents.length===0">
+        <td colspan="5" class="text-center text-muted py-4">
+          Không có sự cố nào thuộc bộ phận của bạn.
+        </td>
+      </tr>
+
+      <tr *ngIf="loading">
+        <td colspan="5" class="text-center py-4">
+          <span class="text-muted">Đang tải dữ liệu...</span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

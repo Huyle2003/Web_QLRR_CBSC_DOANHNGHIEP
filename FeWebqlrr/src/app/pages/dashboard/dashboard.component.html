@@ -1,0 +1,148 @@
+<!-- src/app/pages/dashboard/dashboard.component.html -->
+<div class="row g-3">
+  
+<div class="card mt-3">
+  <div class="card-header">
+    <i class="fa-solid fa-list me-2"></i>Gần đây
+  </div>
+  <div class="card-body table-responsive">
+    <table class="table align-middle table-striped">
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Tiêu đề</th>
+          <th>Mức độ</th>
+          <th>Trạng thái</th>
+          <th>Ngày tạo</th>
+          <th class="text-end">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of recentIncidents">
+          <td>{{ i.incidentCode }}</td>
+          <td>{{ i.title }}</td>
+          <td><app-severity-badge [value]="i.severity"></app-severity-badge></td>
+          <td><app-status-badge [value]="i.status"></app-status-badge></td>
+          <td>{{ i.createdAt | date:'yyyy-MM-dd HH:mm' }}</td>
+          <td class="text-end">
+            <a [routerLink]="['/incident', i.id]" class="btn btn-sm btn-outline-primary">
+              <i class="fa fa-eye"></i>
+            </a>
+          </td>
+        </tr>
+        <tr *ngIf="recentIncidents.length === 0">
+          <td colspan="6" class="text-center text-muted py-3">
+            Chưa có sự cố nào được báo cáo.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+</div>
+  <div class="col-md-3">
+    <div class="small-box bg-info text-white">
+      <div class="inner">
+        <h3>{{ total }}</h3>
+        <p>Tổng sự cố</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-clipboard-list"></i></div>
+      <a routerLink="/all" class="small-box-footer text-white">
+        Xem chi tiết <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="small-box bg-warning">
+      <div class="inner">
+        <h3>{{ newCount }}</h3>
+        <p>Mới báo cáo</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-bell"></i></div>
+      <a routerLink="/new" class="small-box-footer text-dark">
+        Đi tới danh sách <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="small-box bg-primary text-white">
+      <div class="inner">
+        <h3>{{ inProgressCount }}</h3>
+        <p>Đang xử lý</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <a routerLink="/processing" class="small-box-footer text-white">
+        Đi tới danh sách <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="small-box bg-success text-white">
+      <div class="inner">
+        <h3>{{ resolvedCount }}</h3>
+        <p>Đã hoàn tất</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-check-circle"></i></div>
+      <a routerLink="/completed" class="small-box-footer text-white">
+        Đi tới danh sách <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="small-box bg-danger text-white">
+      <div class="inner">
+        <h3>{{ rejectedCount }}</h3>
+        <p>Đã từ chối</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-ban"></i></div>
+      <a routerLink="/rejected" class="small-box-footer text-white">
+        Đi tới danh sách <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="small-box bg-success text-white">
+      <div class="inner">
+        <h3>{{ resolvedCount }}</h3>
+        <p>Mực độ rủi ro thấp</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-check-circle"></i></div>
+      <a routerLink="/completed" class="small-box-footer text-white">
+        Đi tới danh sách <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="small-box bg-warning">
+      <div class="inner">
+        <h3>{{ newCount }}</h3>
+        <p>Mực độ rủi ro trung bình</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-bell"></i></div>
+      <a routerLink="/new" class="small-box-footer text-dark">
+        Đi tới danh sách <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="small-box bg-danger text-white">
+      <div class="inner">
+        <h3>{{ rejectedCount }}</h3>
+        <p>Mực độ rủi ro cao</p>
+      </div>
+      <div class="icon"><i class="fa-solid fa-ban"></i></div>
+      <a routerLink="/rejected" class="small-box-footer text-white">
+        Đi tới danh sách <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
+  </div>
+
+</div>
+

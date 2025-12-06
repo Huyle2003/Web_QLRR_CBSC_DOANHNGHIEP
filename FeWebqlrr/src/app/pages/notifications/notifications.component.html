@@ -1,0 +1,73 @@
+<!-- src/app/pages/notifications/notifications.component.html -->
+<div class="card shadow-sm border-0">
+  <div class="card-header bg-light d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+      <i class="fa fa-bell text-warning mr-2"></i>
+      <h5 class="mb-0">Thông báo</h5>
+      <small class="text-muted ml-2">(Người nhận: {{ meName || '...' }})</small>
+    </div>
+    <button class="btn btn-outline-secondary btn-sm" (click)="markAll()" [disabled]="!myNotifications.length">
+      <i class="fa fa-check-double mr-1"></i> Đánh dấu tất cả đã đọc
+    </button>
+  </div>
+
+  <div class="card-body p-0">
+    <!-- Đang tải -->
+    <div *ngIf="loading" class="p-4 text-center text-muted">
+      <div class="spinner-border spinner-border-sm mr-2"></div> Đang tải thông báo...
+    </div>
+
+    <!-- Không có thông báo -->
+    <div *ngIf="!loading && myNotifications.length === 0" class="p-4 text-center text-muted">
+      <i class="fa fa-inbox fa-2x mb-2 text-secondary"></i>
+      <div>Chưa có thông báo nào.</div>
+    </div>
+
+    <!-- Danh sách thông báo -->
+    <ul class="list-group list-group-flush" *ngIf="!loading && myNotifications.length">
+      <li *ngFor="let n of myNotifications"
+          class="list-group-item d-flex align-items-start justify-content-between"
+          [ngClass]="{ 'bg-light': !n.read, 'opacity-75': n.read }">
+
+        <!-- Biểu tượng -->
+        <div class="d-flex align-items-start mr-3">
+          <i class="fa"
+            [ngClass]="{
+              'fa-bell text-warning': n.type === 'INCIDENT_CREATED',
+              'fa-tasks text-primary': n.type === 'INCIDENT_ASSIGNED',
+              'fa-comment text-success': n.type === 'INCIDENT_UPDATED',
+              'fa-check-circle text-success': n.type === 'INCIDENT_RESOLVED',
+              'fa-bell text-muted': n.read
+            }"
+            style="font-size: 1.3rem;">
+          </i>
+        </div>
+
+
+        <!-- Nội dung thông báo -->
+        <div class="flex-fill">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <strong [class.text-muted]="n.read">{{ n.title }}</strong>
+            <small class="text-muted">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+          </div>
+          <div class="text-muted small mb-2">{{ translateType(n.type) }}</div>
+          <div [innerText]="n.body"></div>
+        </div>
+
+        <!-- Các nút chức năng -->
+        <div class="ml-3 d-flex flex-column align-items-end">
+          <button class="btn btn-outline-info btn-sm mb-2"
+                  [routerLink]="['/incident', n.payload?.incidentId]">
+            <i class="fa fa-eye mr-1"></i> Xem sự cố
+          </button>
+          <button class="btn btn-sm"
+                  [ngClass]="n.read ? 'btn-outline-secondary' : 'btn-outline-primary'"
+                  (click)="toggleRead(n)">
+            <i class="fa" [ngClass]="n.read ? 'fa-envelope-open' : 'fa-envelope'"></i>
+            {{ n.read ? 'Đã đọc' : 'Đánh dấu đọc' }}
+          </button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+/* --- AdminLTE 3 hardening (Angular + Bootstrap 4.6) --- */
+
+/* Cố định sidebar bên trái */
+body.sidebar-mini .main-sidebar {
+    position: fixed;        /* đảm bảo sidebar cố định */
+    top: 0;
+    bottom: 0;
+    height: 100vh;
+    width: 250px;
+  }
+  
+  /* Đẩy header, content, footer sang phải bằng đúng bề rộng sidebar */
+  body.sidebar-mini .content-wrapper,
+  body.sidebar-mini .main-header,
+  body.sidebar-mini .main-footer {
+    margin-left: 250px;     /* đẩy content qua phải */
+  }
+  
+  /* Màn hình nhỏ: sidebar dạng overlay nên bỏ margin-left */
+  @media (max-width: 991.98px) {
+    body.sidebar-mini .content-wrapper,
+    body.sidebar-mini .main-header,
+    body.sidebar-mini .main-footer {
+      margin-left: 0;       /* mobile overlay */
+    }
+  }
+  
+  /* Giúp icon + text trong menu canh hàng đẹp */
+  .nav-sidebar .nav-link { display: flex; align-items: center; }
+  .nav-sidebar .nav-link i { min-width: 20px; text-align: center; }
+  
+  /* Content đủ cao để footer không đè */
+  .content-wrapper { min-height: calc(100vh - 57px - 30px); }
+  
+ /* === Brighten sidebar dark === */
+.sidebar-dark-primary {
+    background-color: #1f2937; /* tối hơn chút cho nổi chữ (optional) */
+  }
+  
+  .sidebar-dark-primary .nav-sidebar .nav-link {
+    color: #e5e7eb !important;           /* sáng hơn màu mặc định */
+  }
+  
+  .sidebar-dark-primary .nav-sidebar .nav-link .nav-icon {
+    color: #cbd5e1 !important;           /* icon cũng sáng hơn một nhịp */
+  }
+  
+  .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255,255,255,.08);
+  }
+  
+  .sidebar-dark-primary .nav-sidebar .nav-link.active {
+    background-color: #007bff;
+    color: #fff !important;
+  }
+  
+  /* Nếu lỡ có .disabled đâu đó – đừng cho quá nhạt */
+  .sidebar .nav-link.disabled { opacity: .8 !important; }
+  
+  
+  /* Canh icon + text gọn gàng */
+  .nav-sidebar .nav-link { display: flex; align-items: center; }
+  .nav-sidebar .nav-link i.nav-icon {
+    width: 1.25rem;                 /* giữ bề rộng ổn định */
+    text-align: center;
+    margin-right: .5rem;
+  }
+  .nav-sidebar .nav-link p { margin: 0; }
+  
+  /* Brand ở đầu sidebar: căn giữa & kích thước logo */
+  .brand-link { height: 57px; display: flex; align-items: center; }
+  .brand-link .brand-image { width: 33px; height: 33px; margin-top: 0; }
+  
+  .main-sidebar .badge-danger {
+  background-color: #dc3545 !important; /* đỏ tươi */
+  color: #fff !important;               /* số trắng cho nổi bật */
+  font-size: 0.65rem !important;        /* vừa với icon */
+  font-weight: 600;
+  border-radius: 50%;                   /* bo tròn */
+  min-width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+

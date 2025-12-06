@@ -1,0 +1,79 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <div>
+      <i class="fa-solid fa-life-ring me-2"></i>Danh sách yêu cầu hỗ trợ
+    </div>
+
+    <select class="form-select w-auto" [(ngModel)]="filterStatus" (change)="loadSupports()">
+      <option value="">Tất cả</option>
+      <option value="PENDING">Chờ duyệt</option>
+      <option value="APPROVED">Đã duyệt</option>
+      <option value="REJECTED">Từ chối</option>
+    </select>
+  </div>
+
+  <div class="card-body table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Mã SC</th>
+          <th>Tiêu đề</th>
+          <th>Người yêu cầu</th>
+          <th>Nội dung</th>
+          <th>Trạng thái</th>
+          <th>Ngày yêu cầu</th>
+          <th class="text-end">Thao tác</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of supports | filter:search:['incidentCode','title','requesterName']">
+
+          <td>{{ s.incidentCode }}</td>
+          <td class="text-wrap">{{ s.title }}</td>
+          <td>{{ s.requesterName }}</td>
+          <td>{{ s.message }}</td>
+
+          <td>
+            <span class="badge bg-warning" *ngIf="s.status === 'PENDING'">Chờ duyệt</span>
+            <span class="badge bg-success" *ngIf="s.status === 'APPROVED'">Đã duyệt</span>
+            <span class="badge bg-danger"  *ngIf="s.status === 'REJECTED'">Từ chối</span>
+          </td>
+
+          <td>{{ s.createdAt | date:'yyyy-MM-dd HH:mm' }}</td>
+
+          <td class="text-end">
+
+  <!-- Xem chi tiết -->
+          <button class="btn btn-sm btn-outline-primary me-1"
+                  (click)="openDetail(s.incidentId, s.id)">
+            <i class="fa fa-eye"></i>
+          </button>
+
+          <!-- Nút duyệt -->
+          <button *ngIf="s.status === 'PENDING'"
+                  class="btn btn-sm btn-success me-1"
+                  (click)="approve(s.id)">
+            <i class="fa fa-check"></i>
+          </button>
+
+          <!-- Nút từ chối -->
+          <button *ngIf="s.status === 'PENDING'"
+                  class="btn btn-sm btn-danger"
+                  (click)="reject(s.id)">
+            <i class="fa fa-times"></i>
+          </button>
+
+</td>
+
+        </tr>
+
+        <tr *ngIf="supports.length === 0">
+          <td colspan="7" class="text-center text-muted py-3">
+            Không có yêu cầu hỗ trợ nào.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

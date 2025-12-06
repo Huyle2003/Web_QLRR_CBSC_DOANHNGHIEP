@@ -1,0 +1,51 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <div><i class="fa-solid fa-list me-2"></i>Danh sách sự cố đang xử lý</div>
+    <div class="d-flex gap-2">
+      <input class="form-control form-control-sm" placeholder="Tìm kiếm..." [(ngModel)]="search">
+      <a routerLink="/report" class="btn btn-primary btn-sm">
+        <i class="fa fa-plus me-1"></i> Báo cáo mới
+      </a>
+    </div>
+  </div>
+
+  <div class="card-body table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Mã sự cố</th>
+          <th>Tiêu đề</th>
+          <th>Mức độ</th>
+          <th>Loại rủi ro</th>
+          <th>Địa điểm</th>
+          <th>Trạng thái</th>
+          <th>Ngày tạo</th>
+          <th class="text-end">Thao tác</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let i of incidents | filter:search:['incidentCode','title']">
+          <td>{{ i.incidentCode }}</td>
+          <td class="text-wrap" style="min-width:220px">{{ i.title }}</td>
+          <td><app-severity-badge [value]="i.severity"></app-severity-badge></td>
+          <td>{{ catName(i.categoryId) }}</td>
+          <td>{{ locName(i.locationId) }}</td>
+          <td><app-status-badge [value]="i.status"></app-status-badge></td>
+          <td>{{ i.createdAt | date:'yyyy-MM-dd HH:mm' }}</td>
+          <td class="text-end">
+            <a [routerLink]="['/incident', i.id]" class="btn btn-sm btn-outline-primary">
+              <i class="fa fa-eye"></i>
+            </a>
+          </td>
+        </tr>
+
+        <tr *ngIf="incidents.length === 0">
+          <td colspan="8" class="text-center text-muted py-3">
+            Chưa có sự cố mới nào được báo cáo.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
